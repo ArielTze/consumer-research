@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+.consumer-research/
+processed/
+outputs/
+raw/
+*.log
+project-config.json
+analysis.json
+.self-test/
