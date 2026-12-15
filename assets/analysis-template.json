@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "category": "示例品类",
+    "decision_question": "用户购买前需要确认什么，以及 Listing 应优先说明什么？",
+    "requested_modules": ["ecommerce", "synthesis"],
+    "market": "US",
+    "languages": ["en-US"],
+    "date_range": "示例周期",
+    "product_boundaries": ["示例子分类"],
+    "brand_scope": "本品牌与竞品",
+    "source_paths": {"ecommerce": "inputs/ecommerce"},
+    "analysis_date": "2026-12-11"
+  },
+  "modules": [
+    {
+      "module_id": "ecommerce",
+      "status": "complete",
+      "material_profile": {
+        "material_type": "评论与问答",
+        "observation_unit": "单条评论或问答",
+        "raw_count": 10,
+        "effective_count": 8,
+        "excluded_count": 2,
+        "market_language": "US / en-US",
+        "coverage": "2个示例SKU",
+        "completeness": "记录ID、原文和SKU可追溯",
+        "allowed_use": "来源内主题、具体购买问题和结果",
+        "prohibited_use": "市场份额、销量或故障率"
+      },
+      "findings": [
+        {
+          "finding_id": "F-EC-001",
+          "title": "用户会在下单前核对具体接口位置",
+          "claim": "当前样本中的购买问题集中在接口位置是否与旧件一致，而不是抽象的‘适配’。",
+          "pattern": "8条有效记录中有多条独立记录提到接口位置；本示例不提供真实比例。",
+          "evidence_refs": ["E-EC-001"],
+          "decision_effect": "未确认会导致错购或无法安装。",
+          "counterevidence": "样本只覆盖2个SKU，不能外推到全部产品。",
+          "boundary": "只代表当前商品池。",
+          "next_step": "核对SKU级工程图和适配表。",
+          "confidence": "directional"
+        }
+      ],
+      "needs": [
+        {
+          "need_id": "N-EC-001",
+          "parent_theme": "适配",
+          "object_or_part": "接口安装位置",
+          "attribute_or_state": "位置和方向与旧件一致",
+          "confirmation_question": "接口的位置和方向是否与我的旧件一致？",
+          "journey_stage": "售前确认",
+          "user_consequence": "错购、无法安装或返工",
+          "scope": "示例市场、示例子分类、2个SKU",
+          "evidence_refs": ["E-EC-001"],
+          "detail_status": "atomic",
+          "priority": "P0",
+          "frequency_status": "repeated_in_source",
+          "consequence_severity": "high",
+          "listing_touchpoints": ["主图", "适配表", "FAQ"]
+        }
+      ],
+      "visuals": [],
+      "direct_summary": {
+        "high_frequency": "多个记录反复确认接口位置。",
+        "parts_and_information": "接口、安装位和方向。",
+        "journey": "主要发生在购买前，并影响安装。",
+        "listing_entry": "主图和适配表展示接口位置与方向。",
+        "caution": "不能解释成全部SKU的错购率。"
+      },
+      "limitations": ["仅为契约示例，不是真实研究数据。"],
+      "next_validation": ["检查SKU工程图。"]
+    }
+  ],
+  "synthesis": {
+    "executive_findings": [
+      {
+        "title": "接口位置需要前置确认",
+        "statement": "示例证据显示，具体接口位置比抽象‘适配’更接近可行动需求。",
+        "evidence_refs": ["E-EC-001"],
+        "confidence": "directional",
+        "decision": "在主图和适配表增加位置与方向信息。"
+      }
+    ],
+    "cross_source_needs": [
+      {
+        "need_id": "N-EC-001",
+        "merged_from": ["N-EC-001"],
+        "parent_theme": "适配",
+        "object_or_part": "接口安装位置",
+        "attribute_or_state": "位置和方向与旧件一致",
+        "confirmation_question": "接口的位置和方向是否与我的旧件一致？",
+        "journey_stage": "售前确认",
+        "user_consequence": "错购、无法安装或返工",
+        "scope": "示例范围",
+        "evidence_refs": ["E-EC-001"],
+        "detail_status": "atomic",
+        "source_signals": {"ecommerce": "medium"},
+        "overall_signal": "medium",
+        "frequency_status": "repeated_in_source",
+        "consequence_severity": "high",
+        "priority": "P0",
+        "ranking_reason": "直接影响购买与安装，且可通过信息改善。"
+      }
+    ],
+    "journey": [
+      {
+        "stage": "售前确认",
+        "user_question": "接口位置是否一致？",
+        "supporting_modules": ["ecommerce"],
+        "needs": ["N-EC-001"],
+        "return_trigger": "收货后发现接口不同会返回适配判断。"
+      }
+    ],
+    "purchase_info_ranking": [
+      {
+        "rank": 1,
+        "need_id": "N-EC-001",
+        "priority": "P0",
+        "user_need": "确认接口安装位置和方向",
+        "user_question": "接口的位置和方向是否与我的旧件一致？",
+        "consequence": "错购、无法安装或返工",
+        "evidence_refs": ["E-EC-001"],
+        "scope": "示例范围",
+        "reason": "直接影响购买和安装。",
+        "limitation": "仅覆盖2个示例SKU。"
+      }
+    ],
+    "installation_use_ranking": [],
+    "listing_map": [
+      {
+        "need_id": "N-EC-001",
+        "user_problem": "无法从现有信息判断接口位置。",
+        "must_explain": "接口位置和方向。",
+        "proof_required": "SKU工程图、实物图和适配记录。",
+        "evidence_status": "gap",
+        "recommended_content": "增加接口位置特写和旧件核对提示。",
+        "touchpoints": ["主图", "适配表", "FAQ"],
+        "safe_boundary": "工程资料未核实前不承诺全部车型适用。"
+      }
+    ],
+    "surprises_and_conflicts": [],
+    "evidence_gaps": ["缺少SKU级工程图。"],
+    "human_review": ["确认示例需求是否适用于目标SKU。"],
+    "limitations": ["这是结构示例，不是真实研究结论。"]
+  },
+  "evidence_index": [
+    {
+      "evidence_id": "E-EC-001",
+      "module_id": "ecommerce",
+      "source_file": "example_reviews.xlsx",
+      "locator": "Reviews!row 2",
+      "record_id": "review-example-001",
+      "original_text": "The connector is on the wrong side for my application.",
+      "translation": "这个接口的位置不适合我的安装场景。",
+      "evidence_level": "direct_record",
+      "allowed_use": "说明具体接口位置问题",
+      "prohibited_use": "推算市场故障率",
+      "market_language": "US / en-US",
+      "product_scope": "示例SKU",
+      "journey_stage": "安装"
+    }
+  ]
+}
