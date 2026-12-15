@@ -1,0 +1,4 @@
+interface:
+  display_name: "消费者用户需求研究"
+  short_description: "分析五类VOC资料并生成可追溯的Markdown用户洞察"
+  default_prompt: "Use $consumer-research to analyze my category materials and create an evidence-backed Markdown report."
